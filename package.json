@@ -1,7 +1,7 @@
 {
-  "name": "astra-dsh-credentials-keepass",
+  "name": "astra-dsh-credentials-keepassxc",
   "description": "KeePassXC vault backend for astra-dsh-credentials",
-  "version": "0.1.0-alpha.2",
+  "version": "0.1.0-alpha.1",
   "type": "module",
   "main": "lib/index.js",
   "types": "lib/types/index.d.ts",
@@ -21,12 +21,12 @@
   "license": "AGPL-3.0-or-later",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Astra-Lab-Group/astra-dsh-credentials-keepass.git"
+    "url": "git+https://github.com/Astra-Lab-Group/astra-dsh-credentials-keepassxc.git"
   },
   "bugs": {
-    "url": "https://github.com/Astra-Lab-Group/astra-dsh-credentials-keepass/issues"
+    "url": "https://github.com/Astra-Lab-Group/astra-dsh-credentials-keepassxc/issues"
   },
-  "homepage": "https://github.com/Astra-Lab-Group/astra-dsh-credentials-keepass#readme",
+  "homepage": "https://github.com/Astra-Lab-Group/astra-dsh-credentials-keepassxc#readme",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"

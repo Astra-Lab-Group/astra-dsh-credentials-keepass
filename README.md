@@ -3,7 +3,7 @@ description: "KeePassXC vault backend for astra-dsh-credentials."
 kind: "package-reference"
 ---
 
-# astra-dsh-credentials-keepass
+# astra-dsh-credentials-keepassxc
 
 English | [中文](README.zh.md)
 
