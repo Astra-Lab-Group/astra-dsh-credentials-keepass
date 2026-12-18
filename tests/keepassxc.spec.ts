@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { KeepassVaultBackend, conventionEntry, parseFieldSpec } from '../src/index.ts'
+import { KeepassxcVaultBackend, conventionEntry, parseFieldSpec } from '../src/index.ts'
 
 const exec = promisify(execFileCallback)
 const DB_PASSWORD = 'dbpw'
@@ -43,11 +43,11 @@ const FIXTURE_XML = `<?xml version="1.0" encoding="utf-8"?>
 
 let dir: string
 let database: string
-let backend: KeepassVaultBackend
+let backend: KeepassxcVaultBackend
 const attachmentContent = 'secret-binary'
 
 beforeAll(async () => {
-  dir = await mkdtemp(join(tmpdir(), 'astra-keepass-test-'))
+  dir = await mkdtemp(join(tmpdir(), 'astra-keepassxc-test-'))
   database = join(dir, 'test.kdbx')
   await writeFile(join(dir, 'fixture.xml'), FIXTURE_XML)
   await writeFile(join(dir, 'secret.bin'), attachmentContent)
@@ -62,7 +62,7 @@ beforeAll(async () => {
     `${DB_PASSWORD}\n`,
   )
   process.env.KPX_TEST_PASSWORD = DB_PASSWORD
-  backend = new KeepassVaultBackend({
+  backend = new KeepassxcVaultBackend({
     database,
     passwordEnv: 'KPX_TEST_PASSWORD',
     group: 'Sync/Fleet/Services',
@@ -84,7 +84,7 @@ afterAll(async () => {
   delete process.env.KPX_TEST_PASSWORD
 })
 
-describe('KeepassVaultBackend.resolve', () => {
+describe('KeepassxcVaultBackend.resolve', () => {
   it('resolves an explicit-mapped attribute', async () => {
     expect(await backend.resolve('AIGATE_API_KEY')).toEqual({ value: 'attr-api-key-value', source: 'keepassxc' })
   })

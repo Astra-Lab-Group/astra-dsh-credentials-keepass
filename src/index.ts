@@ -10,7 +10,7 @@
  * Read-only by contract: `set`/`unset` throw, `describe` reports
  * `writable=false`. The database is managed in KeePassXC's own tooling.
  *
- * @module astra-dsh-credentials-keepass
+ * @module astra-dsh-credentials-keepassxc
  */
 
 import { execFile } from 'node:child_process'
@@ -23,7 +23,7 @@ import { promisify } from 'node:util'
 const exec = promisify(execFile)
 
 /** How this backend maps a reference onto the database. */
-export interface KeepassOptions {
+export interface KeepassxcOptions {
   /** Absolute path of the `.kdbx` database. */
   database: string
   /** Environment variable carrying the master password (default `KEEPASS_PASSWORD`). */
@@ -35,7 +35,7 @@ export interface KeepassOptions {
 }
 
 /** What this backend can serve — verified against keepassxc-cli 2.7.12. */
-export const keepassCapabilities = {
+export const keepassxcCapabilities = {
   attributes: true,
   usernamePassword: true,
   attachments: true,
@@ -89,7 +89,7 @@ export type VaultOptions = Record<string, unknown>
 
 export interface VaultBackend {
   readonly id: string
-  readonly capabilities: typeof keepassCapabilities
+  readonly capabilities: typeof keepassxcCapabilities
   init(options: VaultOptions): Promise<void>
   resolve(ref: string): Promise<{ value: string; source: string } | undefined>
   describe(ref: string): Promise<{ configured: boolean; source?: string | undefined; writable: boolean }>
@@ -100,7 +100,7 @@ export interface VaultBackend {
  * The KeePassXC vault backend. Thin by contract: the chain, the local layers
  * and capability validation belong to `astra-dsh-credentials`.
  */
-export class KeepassVaultBackend implements VaultBackend {
+export class KeepassxcVaultBackend implements VaultBackend {
   readonly id = 'keepassxc'
 
   private readonly database: string
@@ -110,7 +110,7 @@ export class KeepassVaultBackend implements VaultBackend {
   private tempDir: string | undefined
   private readonly tempFiles = new Set<string>()
 
-  constructor(options: KeepassOptions) {
+  constructor(options: KeepassxcOptions) {
     if (!options.database) throw new Error('keepassxc: options.database is required')
     const passwordEnv = options.passwordEnv ?? 'KEEPASS_PASSWORD'
     const password = env[passwordEnv]
@@ -121,7 +121,7 @@ export class KeepassVaultBackend implements VaultBackend {
     this.map = options.map ?? {}
   }
 
-  readonly capabilities = keepassCapabilities
+  readonly capabilities = keepassxcCapabilities
 
   /** Nothing to unlock ahead of time: each spawn carries the password. */
   async init(_options: VaultOptions): Promise<void> {}
@@ -192,7 +192,7 @@ export class KeepassVaultBackend implements VaultBackend {
 
   /** Export one attachment into a `0600` temp file and remember it for cleanup. */
   private async exportAttachment(entry: string, name: string): Promise<string> {
-    if (!this.tempDir) this.tempDir = await mkdtemp(join(tmpdir(), 'astra-keepass-'))
+    if (!this.tempDir) this.tempDir = await mkdtemp(join(tmpdir(), 'astra-keepassxc-'))
     const target = join(this.tempDir, name.replaceAll('/', '_'))
     await this.run(['attachment-export', '-q', this.database, entry, name, target])
     this.tempFiles.add(target)
@@ -200,4 +200,4 @@ export class KeepassVaultBackend implements VaultBackend {
   }
 }
 
-export default KeepassVaultBackend
+export default KeepassxcVaultBackend

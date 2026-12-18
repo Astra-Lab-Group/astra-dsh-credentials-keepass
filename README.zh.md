@@ -3,7 +3,7 @@ description: "astra-dsh-credentials 的 KeePassXC 保险库后端。"
 kind: "package-reference"
 ---
 
-# astra-dsh-credentials-keepass
+# astra-dsh-credentials-keepassxc
 
 [English](README.md) | 中文
 
