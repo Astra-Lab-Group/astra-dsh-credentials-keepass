@@ -17,6 +17,9 @@
 ;;   bash, coreutils  what the workflow's `run:` blocks are written in: they
 ;;           call `ls`, `mkdir` and `tar`, and an undeclared one is whatever the
 ;;           image happens to carry.
+;;   keepassxc  the `keepassxc-cli` binary the test suite shells out to — the
+;;           package under test resolves references by spawning it, so the gate
+;;           cannot run without it.
 ;;
 ;; Expanding this list costs every consumer substituted downloads on a cold run.
 ;; Add what a gate actually invokes, not what looks tidy.
@@ -30,4 +33,5 @@
        (@ (gnu packages python) python)
        (@ (gnu packages base) coreutils)
        (@ (gnu packages bash) bash)
-       (@ (gnu packages version-control) git)))
+       (@ (gnu packages version-control) git)
+       (@ (gnu packages password-utils) keepassxc)))
